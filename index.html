@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hunter PRO">
+  <meta name="description" content="مولّد ومنظّم أسماء مستخدمي تيك توك الرباعية">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>TikTok Hunter PRO</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand-mark">TH</div>
+      <p class="eyebrow">SMART USERNAME WORKSPACE</p>
+      <h1>TikTok <span>Hunter PRO</span></h1>
+      <p class="sub">مولّد ومنظّم أسماء المستخدمين الرباعية</p>
+      <div class="status"><i></i> النظام جاهز</div>
+    </header>
+
+    <section class="panel">
+      <div class="section-head"><div><span class="num">01</span><h2>توليد الأسماء</h2></div><span class="tag">4 أحرف</span></div>
+      <label for="count">عدد النتائج</label>
+      <select id="count">
+        <option value="20">20 اسم</option><option value="50" selected>50 اسم</option>
+        <option value="100">100 اسم</option><option value="250">250 اسم</option>
+        <option value="500">500 اسم</option>
+      </select>
+      <label for="characters">حروف وأرقام مفضلة <small>(اختياري)</small></label>
+      <input id="characters" maxlength="40" placeholder="مثال: abcd1234">
+      <p class="hint">اتركه فارغاً لاستخدام الحروف الإنجليزية والأرقام والشرطة السفلية.</p>
+      <button id="generate" class="primary">✦ توليد أسماء</button>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span id="result-count">0</span><small>نتائج الدفعة</small></div>
+      <div class="stat"><span id="favorite-count">{{ favorites|length }}</span><small>المحفوظة</small></div>
+      <div class="stat"><span>4</span><small>طول الاسم</small></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><span class="num">02</span><h2>النتائج</h2></div><button id="copy-all" class="ghost">نسخ الكل</button></div>
+      <p class="hint warning">الأسماء التالية مولّدة فقط، وليست مؤكدة التوفر. افتح صفحة الاسم للتحقق يدوياً.</p>
+      <div id="results" class="name-grid"><div class="empty">اضغط «توليد أسماء» لعرض النتائج.</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><span class="num">03</span><h2>المفضلة</h2></div><a class="ghost link" href="/export.csv">تصدير CSV ↓</a></div>
+      <div id="favorites" class="name-grid">
+        {% for name in favorites %}
+        <article class="name-card" data-name="{{ name }}">
+          <a class="username" href="https://www.tiktok.com/@{{ name }}" target="_blank" rel="noopener">@{{ name }}</a>
+          <div class="card-actions"><button class="tiny copy-one" data-name="{{ name }}">نسخ</button><button class="tiny remove" data-name="{{ name }}">حذف</button></div>
+        </article>
+        {% else %}<div class="empty">لم تحفظ أسماء بعد.</div>{% endfor %}
+      </div>
+    </section>
+
+    <footer>
+      <p>HUNTER PRO · الإصدار 1.0</p>
+      <p>أداة للتوليد والتنظيم فقط. لا تتصل بأنظمة تيك توك الخاصة ولا تتجاوز وسائل الحماية أو قيود المنصة.</p>
+    </footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/static/sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
